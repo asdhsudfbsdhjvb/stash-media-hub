@@ -1,0 +1,17 @@
+[Unit]
+Description=Stash - Personal Media Hub
+After=network.target
+
+[Service]
+Type=simple
+User=bazzite
+WorkingDirectory=/var/home/bazzite/Desktop/media-hub
+ExecStart=/home/bazzite/.local/nodejs/node-v22/bin/node /var/home/bazzite/Desktop/media-hub/node_modules/.bin/next start -p 3456
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=PORT=3456
+Environment=PATH=/home/bazzite/.local/nodejs/node-v22/bin:/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=default.target
